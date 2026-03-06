@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДСИФ 2026 — Судалгааны Тайлан</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0d1a10;
+  --bg2:       #111f14;
+  --card:      #152018;
+  --card2:     #1a2a1d;
+  --border:    rgba(74,222,128,0.12);
+  --border2:   rgba(74,222,128,0.2);
+  --green:     #4ade80;
+  --green2:    #22c55e;
+  --green3:    #16a34a;
+  --green-dim: rgba(74,222,128,0.15);
+  --yellow:    #fbbf24;
+  --blue:      #818cf8;
+  --purple:    #c084fc;
+  --text:      #e2ffe8;
+  --text2:     #9ab89e;
+  --text3:     #5a7d5e;
+  --done:      #4ade80;
+  --prog:      #fbbf24;
+  --pend:      #4b5563;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: linear-gradient(180deg, #0a1a0d 0%, rgba(10,26,13,0.85) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.header-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 70% 50%, rgba(34,197,94,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(74,222,128,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 130px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Logo block */
+.logo-block {
+  padding: 28px 32px;
+  min-width: 280px;
+  border-right: 1px solid var(--border);
+}
+
+.logo-icon {
+  width: 44px; height: 44px;
+  background: var(--green);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-icon svg { width: 28px; height: 28px; }
+
+.logo-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+
+.logo-title span { color: var(--green); }
+
+.logo-date {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 6px;
+  letter-spacing: 0.3px;
+}
+
+.logo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 7px 16px;
+  background: transparent;
+  border: 1px solid var(--green2);
+  border-radius: 6px;
+  color: var(--green);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: all 0.2s;
+}
+.logo-btn:hover { background: var(--green-dim); }
+
+/* Center stats */
+.header-center {
+  flex: 1;
+  padding: 28px 40px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.circle-wrap {
+  position: relative;
+  width: 100px; height: 100px;
+  flex-shrink: 0;
+}
+
+.circle-wrap svg { transform: rotate(-90deg); }
+
+.circle-bg { fill: none; stroke: rgba(74,222,128,0.1); stroke-width: 6; }
+.circle-fg {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 251.2;
+  stroke-dashoffset: 246.6; /* 2% = ~5 */
+  filter: drop-shadow(0 0 6px rgba(74,222,128,0.6));
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+.circle-text {
+  position: absolute;
+  inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  line-height: 1.2;
+}
+
+.circle-pct {
+  font-size: 20px; font-weight: 800;
+  color: var(--green);
+  filter: drop-shadow(0 0 8px rgba(74,222,128,0.5));
+}
+
+.circle-sub { font-size: 10px; color: var(--text3); }
+
+.header-label { font-size: 11px; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+
+/* Total progress bar */
+.total-block { flex: 1; }
+
+.total-bar-wrap { margin-top: 10px; }
+.total-bar-track {
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.total-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green3), var(--green));
+  border-radius: 3px;
+  box-shadow: 0 0 10px rgba(74,222,128,0.4);
+  transition: width 1.5s ease;
+}
+
+.total-nums { font-size: 12px; color: var(--text2); }
+.total-nums b { color: var(--text); }
+
+/* Header right */
+.header-right {
+  padding: 28px 32px;
+  border-left: 1px solid var(--border);
+  text-align: right;
+  min-width: 120px;
+}
+.pct-big { font-size: 28px; font-weight: 800; color: var(--green); line-height: 1; }
+
+/* ─── MAIN ─── */
+.main { max-width: 1440px; margin: 0 auto; padding: 28px 24px 60px; }
+
+/* ─── STATS ROW ─── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.scard {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 16px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.scard:hover { border-color: var(--border2); transform: translateY(-2px); }
+.scard::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: var(--c, var(--green));
+  border-radius: 10px 10px 0 0;
+}
+
+.scard-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; }
+.scard-num { font-size: 36px; font-weight: 800; color: var(--c, var(--green)); line-height: 1; font-variant-numeric: tabular-nums; }
+.scard-desc { font-size: 11px; color: var(--text3); margin-top: 6px; }
+
+/* ─── PROGRESS SECTION ─── */
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text2);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::before {
+  content: '';
+  width: 3px; height: 16px;
+  background: var(--green);
+  border-radius: 2px;
+  display: block;
+}
+
+.progress-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.prog-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+.prog-item {}
+.prog-head { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.prog-name { font-size: 13px; color: var(--text); font-weight: 500; }
+.prog-count { font-size: 12px; color: var(--text3); font-variant-numeric: tabular-nums; }
+
+.prog-track {
+  height: 7px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  border-radius: 4px;
+  animation: barGrow 1.5s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+@keyframes barGrow { from { width: 0 !important; } }
+
+/* ─── FILTER BAR ─── */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.fbtn {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  background: var(--card);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.3px;
+}
+.fbtn:hover { border-color: var(--green); color: var(--green); }
+.fbtn.active { background: var(--green-dim); border-color: var(--green); color: var(--green); }
+
+.search-wrap { margin-left: auto; position: relative; }
+.search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 13px; pointer-events: none; }
+.search-inp {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  padding: 8px 16px 8px 34px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+  width: 240px;
+  transition: border-color 0.2s;
+}
+.search-inp:focus { border-color: var(--green2); }
+.search-inp::placeholder { color: var(--text3); }
+
+/* ─── CARDS GRID ─── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.issue-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  animation: fadeUp 0.4s ease both;
+  cursor: pointer;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.issue-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(74,222,128,0.06);
+}
+
+.card-top {
+  padding: 18px 18px 14px;
+}
+
+.card-tags {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.ctag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 10px;
+  border: 1px solid;
+  letter-spacing: 0.3px;
+}
+
+.ctag-green { color: var(--green); border-color: rgba(74,222,128,0.25); background: rgba(74,222,128,0.08); }
+.ctag-yellow { color: var(--yellow); border-color: rgba(251,191,36,0.25); background: rgba(251,191,36,0.08); }
+.ctag-blue { color: var(--blue); border-color: rgba(129,140,248,0.25); background: rgba(129,140,248,0.08); }
+.ctag-purple { color: var(--purple); border-color: rgba(192,132,252,0.25); background: rgba(192,132,252,0.08); }
+.ctag-gray { color: var(--text3); border-color: rgba(107,114,128,0.25); background: rgba(107,114,128,0.08); }
+
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.card-owner {
+  font-size: 11px;
+  color: var(--text3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.card-owner span { color: var(--text2); }
+
+/* Circle in card */
+.card-mid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,0,0,0.15);
+}
+
+.mini-circle { position: relative; width: 80px; height: 80px; }
+.mini-circle svg { transform: rotate(-90deg); }
+.mc-bg { fill: none; stroke: rgba(74,222,128,0.08); stroke-width: 5; }
+.mc-fg {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 213.6;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+.mini-circle-text {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.mc-pct { font-size: 16px; font-weight: 800; line-height: 1; }
+.mc-sub { font-size: 9px; color: var(--text3); margin-top: 2px; }
+
+/* Card research list */
+.card-list { padding: 0; }
+
+.ritem {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(74,222,128,0.06);
+  transition: background 0.15s;
+}
+.ritem:last-child { border-bottom: none; }
+.ritem:hover { background: rgba(74,222,128,0.04); }
+
+.rnum { font-size: 11px; color: var(--text3); font-weight: 600; padding-top: 2px; }
+
+.rname {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.45;
+}
+.rname a { color: var(--green); text-decoration: none; }
+.rname a:hover { text-decoration: underline; }
+.rname.linked { color: var(--green); }
+
+.rmeta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.rtag {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.04);
+  color: var(--text3);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.sbadge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.sb-done { background: rgba(74,222,128,0.12); color: var(--green); border: 1px solid rgba(74,222,128,0.2); }
+.sb-prog { background: rgba(251,191,36,0.12); color: var(--yellow); border: 1px solid rgba(251,191,36,0.2); }
+.sb-pend { background: rgba(75,85,99,0.2); color: var(--text3); border: 1px solid rgba(75,85,99,0.25); }
+
+/* Card footer */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: rgba(0,0,0,0.1);
+  font-size: 11px;
+}
+.cf-done { color: var(--green); font-weight: 600; }
+.cf-pend { color: var(--text3); }
+
+.no-results {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 80px;
+  color: var(--text3);
+  font-size: 14px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(74,222,128,0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(74,222,128,0.4); }
+
+@media (max-width: 768px) {
+  .stats-row { grid-template-columns: repeat(3, 1fr); }
+  .prog-grid { grid-template-columns: 1fr; }
+  .header-center { padding: 20px; gap: 24px; }
+  .logo-block { min-width: auto; padding: 20px; }
+  .cards-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<div class="header">
+  <div class="header-bg"></div>
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-icon">
+        <svg viewBox="0 0 28 28" fill="none">
+          <path d="M4 24L14 4l10 20" stroke="#0d1a10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 18h14" stroke="#0d1a10" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="logo-title">ДОРНОГОВЬ<br><span>ДСИФ 2026</span></div>
+      <div class="logo-date">2026.03.04</div>
+      <button class="logo-btn" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">
+        📋 Судалгааны нэгтгэл
+      </button>
+    </div>
+
+    <div class="header-center">
+      <div>
+        <div class="header-label">Нийт явц</div>
+        <div class="circle-wrap">
+          <svg width="100" height="100" viewBox="0 0 100 100">
+            <circle class="circle-bg" cx="50" cy="50" r="40"/>
+            <circle class="circle-fg" cx="50" cy="50" r="40" id="mainCircle"/>
+          </svg>
+          <div class="circle-text">
+            <div class="circle-pct">2%</div>
+            <div class="circle-sub">1/55</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="total-block">
+        <div class="header-label">Нийт гүйцэтгэл</div>
+        <div class="total-bar-wrap">
+          <div class="total-bar-track">
+            <div class="total-bar-fill" id="totalBar" style="width: 0%"></div>
+          </div>
+          <div class="total-nums">
+            <b>1 даалгавар дууссан</b> · 54 үлдсэн
+          </div>
+        </div>
+        <div style="display:flex; gap:20px; margin-top:16px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:10px; color:var(--text3); letter-spacing:1px; text-transform:uppercase; margin-bottom:4px;">Дууссан</div>
+            <div style="font-size:22px; font-weight:800; color:var(--green);">1</div>
+          </div>
+          <div>
+            <div style="font-size:10px; color:var(--text3); letter-spacing:1px; text-transform:uppercase; margin-bottom:4px;">Явцтай</div>
+            <div style="font-size:22px; font-weight:800; color:var(--yellow);">23</div>
+          </div>
+          <div>
+            <div style="font-size:10px; color:var(--text3); letter-spacing:1px; text-transform:uppercase; margin-bottom:4px;">Ирээгүй</div>
+            <div style="font-size:22px; font-weight:800; color:var(--text3);">31</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div style="font-size:10px; color:var(--text3); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:6px;">Явц</div>
+      <div class="pct-big">2%</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MAIN ─── -->
+<div class="main">
+
+  <!-- Stats -->
+  <div class="stats-row" style="margin-top:0;">
+    <div class="scard" style="--c:var(--green)">
+      <div class="scard-label">Бүлэг</div>
+      <div class="scard-num">10</div>
+      <div class="scard-desc">Анхаарах асуудал</div>
+    </div>
+    <div class="scard" style="--c:#818cf8">
+      <div class="scard-label">Асуудал</div>
+      <div class="scard-num">47</div>
+      <div class="scard-desc">Судлах дэд асуудал</div>
+    </div>
+    <div class="scard" style="--c:#38bdf8">
+      <div class="scard-label">Судалгаа</div>
+      <div class="scard-num">55</div>
+      <div class="scard-desc">Нийт нэршил</div>
+    </div>
+    <div class="scard" style="--c:var(--yellow)">
+      <div class="scard-label">Явцтай</div>
+      <div class="scard-num">23</div>
+      <div class="scard-desc">42% хийгдэж буй</div>
+    </div>
+    <div class="scard" style="--c:var(--green)">
+      <div class="scard-label">Дууссан</div>
+      <div class="scard-num">1</div>
+      <div class="scard-desc">2% гүйцэтгэсэн</div>
+    </div>
+    <div class="scard" style="--c:var(--text3)">
+      <div class="scard-label">Ирээгүй</div>
+      <div class="scard-num">31</div>
+      <div class="scard-desc">56% хүлээгдэж буй</div>
+    </div>
+  </div>
+
+  <!-- Progress bars -->
+  <div class="progress-section">
+    <div class="section-title">Гүйцэтгэлийн Ерөнхий Байдал</div>
+    <div class="prog-grid">
+      <div class="prog-item">
+        <div class="prog-head">
+          <span class="prog-name">✅ Дууссан</span>
+          <span class="prog-count">1 / 55</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:1.8%; background: linear-gradient(90deg, #16a34a, #4ade80); box-shadow: 0 0 8px rgba(74,222,128,0.4);"></div>
+        </div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-head">
+          <span class="prog-name">🔄 Хийгдэж буй</span>
+          <span class="prog-count">23 / 55</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:41.8%; background: linear-gradient(90deg, #d97706, #fbbf24); box-shadow: 0 0 8px rgba(251,191,36,0.3);"></div>
+        </div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-head">
+          <span class="prog-name">⏳ Ирээгүй</span>
+          <span class="prog-count">31 / 55</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:56.4%; background: #374151;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter -->
+  <div class="filter-bar" id="grid">
+    <button class="fbtn active" onclick="setFilter('all',this)">Бүгд</button>
+    <button class="fbtn" onclick="setFilter('done',this)">✅ Дууссан</button>
+    <button class="fbtn" onclick="setFilter('prog',this)">🔄 Явцтай</button>
+    <button class="fbtn" onclick="setFilter('pend',this)">⏳ Ирээгүй</button>
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input class="search-inp" type="text" placeholder="Хайх..." oninput="doSearch(this.value)">
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="cards-grid" id="cardsGrid"></div>
+
+</div>
+
+<script>
+const ISSUES = [
+  {
+    id:1,
+    title:"Ашиглалт, олборлолт, хайгуулын лицензийн тооллого, татварын 1%-ийн төвлөрүүлэлт болон урьдчилсан орлогын тооцоо",
+    owners:["Г.Хосбаяр","У.Ганбаатар"],
+    color:"green",
+    items:[
+      {n:1, name:"Татвар төлөгчийн мэдээлэл", src:"Татварын цахим сан", owner:"Г.Хосбаяр", st:"Ирээгүй"},
+      {n:2, name:"Дорноговь аймгийн ашигт малтмалын тусгай зөвшөөрлийн 2026.01.10-ний байдлаар", src:"АМГТМС", owner:"У.Ганбаатар", st:"Хийгдэж буй", link:"https://docs.google.com/spreadsheets/d/1RHhaqr4Nguvuu_9zQSWUM8TRVPKkIvB2/"},
+      {n:3, name:"Байгаль орчны менежментийн төлөвлөгөөний мэдээлэл", src:"Байгаль орчны газар", owner:"Амарбилэг", st:"Ирээгүй"},
+      {n:4, name:"Усны ашигласны төлбөр хураамжийн мэдээлэл", src:"Усны сав газрууд", owner:"Б.Ялалтбаяр", st:"Ирээгүй"},
+      {n:5, name:"Экспорт, импортын мэдээлэл", src:"Гаалийн газар", owner:"Б.Баярням", st:"Ирээгүй"},
+      {n:6, name:"Ачаа, тээврийн эргэлтийн мэдээлэл", src:"Авто тээврийн төв", owner:"Ж.Сүхбаатар", st:"Ирээгүй"},
+      {n:7, name:"Судалгааны нэгтгэл", src:"Дээрх 6 эх үүсвэр", owner:"У.Ганбаатар", st:"Ирээгүй"},
+    ]
+  },
+  {
+    id:2,
+    title:"Орон нутгийн бүтээгдэхүүн, уул уурхайн хүнс нийлүүлэх хоршоодын чадавх, нийлүүлэлтийн сүлжээний судалгаа",
+    owners:["Б.Норжмаа","Э.Пүрэв"],
+    color:"yellow",
+    items:[
+      {n:8, name:"Дорноговь аймгийн малчин өрхийн тоо 2022–2024", src:"ХХААГ", owner:"Б.Норжмаа", st:"Хийгдэж буй", link:"https://docs.google.com/spreadsheets/d/1JeMhgIClKT3w7O8RAeCAHaxoRTSOTwQ7pnxTn0YpfvE/"},
+      {n:9, name:"Дорноговь аймгийн малын тоо, сумдаар 2022–2025", src:"ХХААГ", owner:"Б.Норжмаа", st:"Хийгдэж буй", link:"https://docs.google.com/spreadsheets/d/1JeMhgIClKT3w7O8RAeCAHaxoRTSOTwQ7pnxTn0YpfvE/"},
+      {n:10, name:"Мал аж ахуйн бүтээгдэхүүний үйлдвэрлэл, 2020–2024", src:"ХХААГ", owner:"Б.Норжмаа", st:"Хийгдэж буй", link:"https://docs.google.com/spreadsheets/d/1JeMhgIClKT3w7O8RAeCAHaxoRTSOTwQ7pnxTn0YpfvE/"},
+      {n:11, name:"Мах сүүний үйлдвэрлэл, сум, малын төрлөөр", src:"ХХААГ", owner:"Б.Норжмаа", st:"Хийгдэж буй", link:"https://docs.google.com/spreadsheets/d/1JeMhgIClKT3w7O8RAeCAHaxoRTSOTwQ7pnxTn0YpfvE/"},
+      {n:12, name:"Дорноговь аймгийн мал аж ахуйн ханган нийлүүлэгчийн судалгаа", src:"ХХААГ", owner:"Б.Норжмаа", st:"Ирээгүй"},
+      {n:13, name:"Дорноговь аймгийн газар тариалангийн ханган нийлүүлэгчийн судалгаа", src:"ХХААГ", owner:"Б.Энх-Амгалан", st:"Ирээгүй"},
+      {n:14, name:"Дорноговь аймгийн ачаа тээврийн үйл ажиллагаа эрхлэгчдийн хүчин чадлын судалгаа", src:"Авто тээврийн төв", owner:"Ж.Сүхбаатар", st:"Ирээгүй"},
+      {n:15, name:"Худалдаа, үйлчилгээ эрхлэгчдийн мэдээлэл", src:"ХХААГ", owner:"Б.Норжмаа", st:"Ирээгүй"},
+      {n:16, name:"Шинэ хоршоо хөдөлгөөн — бүртгүүлсэн хоршооны судалгаа", src:"ХХААГ", owner:"Б.Норжмаа", st:"Хийгдэж буй", link:"https://docs.google.com/spreadsheets/d/1JeMhgIClKT3w7O8RAeCAHaxoRTSOTwQ7pnxTn0YpfvE/"},
+      {n:17, name:"Жижиг дунд үйлдвэр эрхлэгчийн бүртгэл, судалгаа", src:"ХХААГ", owner:"Б.Норжмаа", st:"Ирээгүй"},
+      {n:18, name:"Судалгааны нэгтгэл", src:"Дээрх 5 эх үүсвэр", owner:"Э.Пүрэв", st:"Хийгдэж буй"},
+    ]
+  },
+  {
+    id:3,
+    title:"Уул уурхайн тоосжилт бууруулах технологийн шийдэл, ногоон байгууламжийн нарийвчилсан төлөвлөгөө",
+    owners:["Ш.Амарбилэг","Л.Олзбаяр"],
+    color:"green",
+    items:[
+      {n:19, name:"Газар зохион байгуулалтын төлөвлөгөөнд тусгасан ногоон байгууламжийн газрын мэдээлэл", src:"Газрын мэдээллийн сан", owner:"Л.Олзбаяр", st:"Хийгдэж буй"},
+      {n:20, name:"Тоосжилтыг бууруулах шийдлийн судалгаа, биологийн олон янз байдал", src:"—", owner:"—", st:"Хийгдэж буй"},
+      {n:21, name:"Уул уурхайн нөлөөллийн бүсийн мэдээлэл", src:"Байгаль орчны газар", owner:"Ш.Амарбилэг", st:"Хийгдэж буй"},
+      {n:22, name:"Тэрбум модны судалгаа", src:"Байгаль орчны газар", owner:"Ш.Амарбилэг", st:"Хийгдэж буй"},
+      {n:23, name:"Ногоон байгууламжийг нэмэгдүүлэх төсөл хөтөлбөрийн мэдээлэл", src:"14 сум", owner:"Ш.Амарбилэг", st:"Хийгдэж буй"},
+      {n:24, name:"Судалгааны нэгтгэл", src:"—", owner:"Ш.Амарбилэг", st:"Хийгдэж буй"},
+    ]
+  },
+  {
+    id:4,
+    title:"Сайншанд сумын ариун цэврийн байгууламж, дэд бүтцийн бүтээн байгуулалтын төслийн жагсаалт",
+    owners:["Р.Энхбаяр","Л.Олзбаяр"],
+    color:"blue",
+    items:[
+      {n:25, name:"Ариун цэврийн байгууламжийн судалгааг нарийвчлан гаргах", src:"Сайншанд сумын ЗДТГ", owner:"Р.Энхбаяр", st:"Ирээгүй"},
+      {n:26, name:"Технологийн шийдэл, судалгаа, хамтын ажиллагаа", src:"Сайншанд сумын ЗДТГ", owner:"Б.Энхчимэг", st:"Ирээгүй"},
+      {n:27, name:"Дэд бүтцийн бүтээн байгуулалтын төсөл", src:"14 сум", owner:"Л.Олзбаяр", st:"Ирээгүй"},
+      {n:28, name:"Ногоон зээлийн судалгаа", src:"Сайншанд сумын ЗДТГ", owner:"Р.Энхбаяр", st:"Ирээгүй"},
+      {n:29, name:"Судалгааны нэгтгэл", src:"—", owner:"Р.Энхбаяр", st:"Ирээгүй"},
+    ]
+  },
+  {
+    id:5,
+    title:"Аялал жуулчлалын бүтээгдэхүүнийг тодорхой болгох",
+    owners:["Э.Пүрэв","Д.Мөнгөнчимэг"],
+    color:"yellow",
+    items:[
+      {n:30, name:"Аялал жуулчлалын хөрөнгө татах боломж 2026", src:"Аялал жуулчлалын холбоо", owner:"Э.Пүрэв", st:"Хийгдэж буй", link:"https://docs.google.com/spreadsheets/d/1i2HNc_UNerbXteZwZAKcZaipzDQ_OFwE/"},
+      {n:31, name:"Төмөр замд суурилсан аялал судалгаа", src:"УБ төмөр зам", owner:"Н.Эрдэнэсайхан", st:"Ирээгүй"},
+      {n:32, name:"Шашин, бясалгалын аялал жуулчлал", src:"Хутагтын музей", owner:"Үржинбадам", st:"Ирээгүй"},
+      {n:33, name:"Музей, сургалт судалгааны төвийн мэдээлэл", src:"Музей", owner:"Уранжаргал", st:"Ирээгүй"},
+      {n:34, name:"Тусгай сонирхлын аялал жуулчлал", src:"Аялал жуулчлалын холбоо", owner:"—", st:"Ирээгүй"},
+      {n:35, name:"Хил орчмын аялал жуулчлал", src:"Соёл урлагийн газар", owner:"Д.Мөнгөнчимэг", st:"Ирээгүй"},
+      {n:36, name:"Өртөөчилсөн аялал жуулчлалын маршрут", src:"—", owner:"Д.Мөнгөнчимэг", st:"Ирээгүй"},
+      {n:37, name:"Соёл, өвийн аялал жуулчлал", src:"Музей, Саранхөхөө", owner:"Идэрболд", st:"Ирээгүй"},
+    ]
+  },
+  {
+    id:6,
+    title:"Бэлэн зураг төсөлтэй төслүүдийг судлах",
+    owners:["Ц.Мөнх-Эрдэнэ"],
+    color:"purple",
+    items:[
+      {n:38, name:"Улсын болон орон нутгийн төсвийн хөрөнгөөр хэрэгжсэн/хэрэгжүүлэх төсөл арга хэмжээний жагсаалт", src:"—", owner:"Ц.Мөнх-Эрдэнэ", st:"Хийгдэж буй", link:"https://docs.google.com/spreadsheets/d/1JeMhgIClKT3w7O8RAeCAHaxoRTSOTwQ7pnxTn0YpfvE/"},
+      {n:39, name:"Төр-хувийн хэвшлийн түншлэлийн төсөл арга хэмжээний судалгаа", src:"—", owner:"Ц.Мөнх-Эрдэнэ", st:"Ирээгүй"},
+      {n:40, name:"Дорноговь аймгийн санамж бичгийн жагсаалт", src:"—", owner:"Ц.Мөнх-Эрдэнэ", st:"Хийгдэж буй", link:"https://docs.google.com/document/d/1YAeU7CRSS5Z0SGcCpHg8l88HdurpPs6A/"},
+      {n:41, name:"Хөрөнгө оруулалт шаардлагатай төсөл арга хэмжээ", src:"—", owner:"Ц.Мөнх-Эрдэнэ", st:"Ирээгүй"},
+      {n:42, name:"Хөрөнгө оруулалт шийдвэрлэгдсэн төсөл арга хэмжээ", src:"—", owner:"Ц.Мөнх-Эрдэнэ", st:"Ирээгүй"},
+      {n:43, name:"Судалгааны нэгтгэл", src:"—", owner:"Ц.Мөнх-Эрдэнэ", st:"Ирээгүй"},
+    ]
+  },
+  {
+    id:7,
+    title:"Удаан хугацаанд гацсан төслүүдийг судлах",
+    owners:["—"],
+    color:"blue",
+    items:[
+      {n:44, name:"Нийгмийн салбараас говийн бүсийн хэмжээнд шийдвэрлүүлэх саналын жагсаалт", src:"—", owner:"—", st:"Хийгдэж буй", link:"https://docs.google.com/document/d/14xD3v-t-8kxIyGQJC5FfiC6t2CRFjVy8/"},
+      {n:45, name:"Агентлагаас ирсэн санал нэгтгэл 2025.05.12", src:"—", owner:"—", st:"Хийгдэж буй", link:"https://docs.google.com/document/d/1QQdK7--11TsJj6v5rhS7qCqOJdVN1osn/"},
+    ]
+  },
+  {
+    id:8,
+    title:"Гадны оролцогчид руу чиглэсэн бэлтгэл ажилыг хангах",
+    owners:["Ц.Мөнх-Эрдэнэ","У.Ганбаатар"],
+    color:"purple",
+    items:[
+      {n:46, name:"SIF awards судалгаа гаргах", src:"—", owner:"Ц.Мөнх-Эрдэнэ", st:"Ирээгүй"},
+      {n:47, name:"Шагнал гардуулах оролцогчийн судалгааг гаргах", src:"—", owner:"У.Ганбаатар", st:"Ирээгүй"},
+      {n:48, name:"SIF Awards нэр дэвшигчдийн жагсаалт (боловсрол, эрүүл мэнд, соёл, хөдөө аж ахуй, ногоон хөгжил, стартап)", src:"—", owner:"—", st:"Ирээгүй"},
+    ]
+  },
+  {
+    id:9,
+    title:"Гадаад харилцаа, хамтын ажиллагааг өргөжүүлэх",
+    owners:["—"],
+    color:"blue",
+    items:[
+      {n:49, name:"Англи хэлтэй синхроны орчуулагчийн судалгаа", src:"—", owner:"—", st:"Ирээгүй"},
+      {n:50, name:"Хятад хэлтэй синхроны орчуулагчийн судалгаа", src:"—", owner:"—", st:"Ирээгүй"},
+      {n:51, name:"Хөрөнгө оруулалтын форумд оролцох боломжтой гадаадын болон олон улсын оролцогчдын жагсаалт", src:"—", owner:"—", st:"Хийгдэж буй", link:"https://docs.google.com/document/d/1-HPFgWtKZzdcq5Mm0Lti2fO3plbUkJpm/"},
+      {n:52, name:"Олон улсын байгууллага, хөгжлийн түнш, олон талт болон хоёр талт хамтын ажиллагааны байгууллагуудын жагсаалт", src:"—", owner:"—", st:"Хийгдэж буй", link:"https://docs.google.com/spreadsheets/d/1PxQaTCsEGZQCkSlR9Fo9tPKvn2sGJEIK/"},
+    ]
+  },
+  {
+    id:10,
+    title:"Ажиллах хүчний нөөц",
+    owners:["—"],
+    color:"green",
+    items:[
+      {n:53, name:"Сумдын ажил хөдөлмөр эрхэлдэггүй иргэдтэй ажиллах төлөвлөгөө", src:"—", owner:"—", st:"Хийгдэж буй", link:"https://docs.google.com/spreadsheets/d/1Gr-lOKLaTLnFX2UwIEEDv3U1Dv1byacv/"},
+      {n:54, name:"Аймгийн хөдөлмөр, халамжийн үйлчилгээний газарт 2026 онд ирсэн ажлын байрны захиалга, зуучлагдсан иргэдийн тоо", src:"—", owner:"—", st:"Хийгдэж буй", link:"https://docs.google.com/document/d/1rzFT9yCAfh7-fMAkLEfm80wnWNE3GW1l/"},
+      {n:55, name:"Дорноговь аймгийн суралцаж буй оюутны дэлгэрэнгүй судалгаа, сумдаар", src:"—", owner:"—", st:"Дууссан", link:"https://docs.google.com/spreadsheets/d/1pcE_hOchVt8WCX9MoIs7x744pT9KCJkw/"},
+    ]
+  },
+];
+
+const TAG_COLORS = {
+  green:'ctag-green', yellow:'ctag-yellow', blue:'ctag-blue', purple:'ctag-purple'
+};
+
+function stInfo(st) {
+  if (st==='Дууссан') return {cls:'sb-done', lbl:'✅ Дууссан', key:'done'};
+  if (st==='Хийгдэж буй') return {cls:'sb-prog', lbl:'🔄 Явцтай', key:'prog'};
+  return {cls:'sb-pend', lbl:'⏳ Ирээгүй', key:'pend'};
+}
+
+function cardDominant(issue) {
+  const d = issue.items.filter(i=>i.st==='Дууссан').length;
+  const p = issue.items.filter(i=>i.st==='Хийгдэж буй').length;
+  if (d>0) return 'done';
+  if (p>0) return 'prog';
+  return 'pend';
+}
+
+function circleColor(color) {
+  return {
+    green:'#4ade80', yellow:'#fbbf24', blue:'#818cf8', purple:'#c084fc'
+  }[color] || '#4ade80';
+}
+
+let curFilter = 'all', curSearch = '';
+
+function render() {
+  const grid = document.getElementById('cardsGrid');
+  const s = curSearch.toLowerCase();
+
+  const list = ISSUES.filter(iss => {
+    const dom = cardDominant(iss);
+    const fmatch = curFilter==='all' || dom===curFilter;
+    const smatch = !s ||
+      iss.title.toLowerCase().includes(s) ||
+      iss.items.some(i=>i.name.toLowerCase().includes(s)||(i.owner&&i.owner.toLowerCase().includes(s)));
+    return fmatch && smatch;
+  });
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="no-results">Илэрц олдсонгүй 🔍</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map((iss, idx) => {
+    const done = iss.items.filter(i=>i.st==='Дууссан').length;
+    const prog = iss.items.filter(i=>i.st==='Хийгдэж буй').length;
+    const pend = iss.items.filter(i=>i.st==='Ирээгүй').length;
+    const total = iss.items.length;
+    const pct = Math.round((done/total)*100);
+    const circ = 213.6;
+    const offset = circ - (circ * pct / 100);
+    const col = circleColor(iss.color);
+    const tagCls = TAG_COLORS[iss.color] || 'ctag-green';
+
+    const itemsHtml = iss.items.map(it => {
+      const si = stInfo(it.st);
+      const nm = it.link
+        ? `<a href="${it.link}" target="_blank" rel="noopener">${it.name}</a>`
+        : it.name;
+      const nmCls = it.link ? 'rname linked' : 'rname';
+      return `<div class="ritem">
+        <div class="rnum">${it.n}</div>
+        <div>
+          <div class="${nmCls}">${nm}</div>
+          <div class="rmeta">
+            ${it.src&&it.src!=='—'?`<span class="rtag">📂 ${it.src}</span>`:''}
+            ${it.owner&&it.owner!=='—'?`<span class="rtag">👤 ${it.owner}</span>`:''}
+          </div>
+        </div>
+        <span class="sbadge ${si.cls}">${si.lbl}</span>
+      </div>`;
+    }).join('');
+
+    // glow color for circle stroke
+    const glowCol = col.replace('#','');
+
+    return `
+    <div class="issue-card" style="animation-delay:${idx*50}ms">
+      <div class="card-top">
+        <div class="card-tags">
+          <span class="ctag ${tagCls}">#${iss.id} бүлэг</span>
+          ${done>0?`<span class="ctag ctag-green">✅ ${done} дууссан</span>`:''}
+          ${prog>0?`<span class="ctag ctag-yellow">🔄 ${prog} явцтай</span>`:''}
+          ${pend>0?`<span class="ctag ctag-gray">⏳ ${pend} ирээгүй</span>`:''}
+        </div>
+        <div class="card-title">${iss.title}</div>
+        <div class="card-owner">
+          <span>Ахлагч: <span>${iss.owners[0]||'—'}</span></span>
+          ${iss.owners[1]?`<span>НБД: <span>${iss.owners[1]}</span></span>`:''}
+        </div>
+      </div>
+
+      <div class="card-mid">
+        <div class="mini-circle">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle class="mc-bg" cx="40" cy="40" r="34"/>
+            <circle class="mc-fg" cx="40" cy="40" r="34"
+              style="stroke:${col}; stroke-dashoffset:${offset}; filter:drop-shadow(0 0 5px ${col}88)"/>
+          </svg>
+          <div class="mini-circle-text">
+            <div class="mc-pct" style="color:${col}">${pct}%</div>
+            <div class="mc-sub">${done}/${total}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-list">${itemsHtml}</div>
+
+      <div class="card-footer">
+        <span class="cf-done">✅ ${done} дууссан</span>
+        <span class="cf-pend">${pend} үлдсэн</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function doSearch(v) {
+  curSearch = v;
+  render();
+}
+
+// animate header elements on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('totalBar').style.width = '2%';
+  }, 300);
+});
+
+render();
+</script>
+</body>
+</html>
